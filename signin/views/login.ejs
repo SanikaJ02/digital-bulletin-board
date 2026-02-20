@@ -1,0 +1,76 @@
+<!doctype html>
+<link rel="stylesheet" href="/css/signin.css" />
+<p>Sign in to access your account</p>
+
+
+<% if (message) { %>
+<p style="color:crimson"><%= message %></p>
+<% } %>
+
+
+<div class="role-toggle">
+<button type="button" class="role-btn active" data-role="student">👨‍🎓 Student</button>
+<button type="button" class="role-btn" data-role="admin">🛡️ Admin</button>
+</div>
+
+
+<form id="loginForm" method="POST" action="/login">
+<input type="hidden" name="role" id="roleInput" value="student">
+
+
+<div class="input-group">
+<label id="label-username" for="username">Roll Number</label>
+<input type="text" id="username" name="username" placeholder="Enter your roll number" required>
+</div>
+<div class="input-group">
+<label id="label-password" for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Enter your password" required>
+</div>
+
+
+<div class="extras">
+<a href="#">Forgot Password?</a>
+<a href="#">Contact Support</a>
+</div>
+
+
+<button type="submit" class="btn-login">👨‍🎓 Login as Student</button>
+</form>
+</div>
+
+
+<script>
+const roleButtons = document.querySelectorAll('.role-btn');
+const loginButton = document.querySelector('.btn-login');
+const usernameField = document.getElementById('username');
+const passwordField = document.getElementById('password');
+const labelUsername = document.getElementById('label-username');
+const labelPassword = document.getElementById('label-password');
+const roleInput = document.getElementById('roleInput');
+
+
+let currentRole = 'student';
+roleButtons.forEach(btn => {
+btn.addEventListener('click', () => {
+roleButtons.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+currentRole = btn.dataset.role;
+roleInput.value = currentRole;
+if (currentRole === 'admin') {
+labelUsername.textContent = 'Admin Username';
+usernameField.placeholder = 'Enter admin username';
+labelPassword.textContent = 'Admin Password';
+passwordField.placeholder = 'Enter admin password';
+loginButton.textContent = '🛡 Login as Admin';
+} else {
+labelUsername.textContent = 'Roll Number';
+usernameField.placeholder = 'Enter your roll number';
+labelPassword.textContent = 'Password';
+passwordField.placeholder = 'Enter your password';
+loginButton.textContent = '👨‍🎓 Login as Student';
+}
+});
+});
+</script>
+</body>
+</html>

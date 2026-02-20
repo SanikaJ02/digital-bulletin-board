@@ -1,0 +1,8 @@
+<!doctype html>
+<html><body>
+<h1>Admin Dashboard</h1>
+<p>Welcome <%= user ? user.username : 'Admin' %></p>
+<form method="POST" action="/logout">
+    <button>Logout</button>
+</form>
+</body></html>

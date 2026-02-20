@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="logo.png" alt="University Logo">
+        <h2>Admin Dashboard</h2>
+        <p>Springfield University</p>
+      </div>
+      <nav>
+        <ul>
+          <li><i class="fa fa-bell"></i> Admin Panel</li>
+          <li><i class="fa fa-plus-circle"></i> Post New Notice</li>
+          <li><i class="fa fa-tasks"></i> Manage Notices</li>
+          <li><i class="fa fa-users"></i> Manage Users</li>
+          <li><i class="fa fa-chart-bar"></i> Analytics</li>
+        </ul>
+      </nav>
+      <div class="logout">
+        <a class="logout-btn" href="index.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Banner -->
+      <header class="banner">
+        <img src="engineering_campus_bg.jpg" alt="College Background">
+      </header>
+
+      <!-- Stats Cards -->
+      <section class="stats">
+        <div class="card blue">
+          <h3>Total Notices</h3>
+          <p class="number">12</p>
+          <span>All time notices</span>
+        </div>
+        <div class="card green">
+          <h3>Active Notices</h3>
+          <p class="number">0</p>
+          <span>Currently active</span>
+        </div>
+        <div class="card purple">
+          <h3>Total Students</h3>
+          <p class="number">1,250</p>
+          <span>Registered users</span>
+        </div>
+      </section>
+
+      <!-- Notices Management -->
+      <section class="notices">
+        <div class="notices-header">
+          <h2>Notices Management</h2>
+          <a href="post-notice.html"><button class="btn">+ New Notice</button></a>
+        </div>
+        <div class="filters">
+          <input type="text" placeholder="Search notices...">
+          <select>
+            <option>All Categories</option>
+            <option>Academic</option>
+            <option>Events</option>
+            <option>Sports</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1</td>
+              <td>Mid-Term Examination Schedule</td>
+              <td><span class="tag academic">Academic</span></td>
+              <td>3/1/2024</td>
+              <td><span class="status expired">Expired</span></td>
+              <td>
+                <button class="edit"><i class="fa fa-edit"></i></button>
+                <button class="delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>#2</td>
+              <td>Course Registration for Summer Semester</td>
+              <td><span class="tag academic">Academic</span></td>
+              <td>3/5/2024</td>
+              <td><span class="status expired">Expired</span></td>
+              <td>
+                <button class="edit"><i class="fa fa-edit"></i></button>
+                <button class="delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>#3</td>
+              <td>Annual Cultural Fest 2024</td>
+              <td><span class="tag event">Events</span></td>
+              <td>3/10/2024</td>
+              <td><span class="status expired">Expired</span></td>
+              <td>
+                <button class="edit"><i class="fa fa-edit"></i></button>
+                <button class="delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

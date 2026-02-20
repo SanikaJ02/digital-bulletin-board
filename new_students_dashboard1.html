@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="new_students_dashboard1.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <img src="https://via.placeholder.com/40" alt="Logo">
+        <span>Student Dashboard</span>
+      </div>
+      <nav class="nav-links">
+        <ul>
+          <li class="active"><i class="fas fa-user"></i> Profile</li>
+          <li><i class="fas fa-cog"></i> Settings</li>
+          <li><i class="fas fa-bell"></i> Notifications</li>
+        </ul>
+      </nav>
+      <div class="categories">
+        <h4>Categories</h4>
+        <ul>
+          <li class="active"><i class="fas fa-th-large"></i> All Categories</li>
+          <li><i class="fas fa-book"></i> Academic</li>
+          <li><i class="fas fa-calendar"></i> Events</li>
+          <li><i class="fas fa-futbol"></i> Sports</li>
+          <li><i class="fas fa-bullhorn"></i> General</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <button id="toggle-btn"><i class="fas fa-bars"></i></button>
+        <div class="search">
+          <input type="text" placeholder="Search notices...">
+        </div>
+        <div class="profile">
+          <span>John Smith</span>
+          <img src="https://via.placeholder.com/35" alt="User">
+          <button class="logout">Logout</button>
+        </div>
+      </header>
+
+      <section class="dashboard-cards">
+        <h2>Good Afternoon, John! 👋</h2>
+        <p class="date">Sunday, September 28, 2025</p>
+        <div class="cards">
+          <div class="card">0<br><span>Active Notices</span></div>
+          <div class="card">0<br><span>Academic</span></div>
+          <div class="card">0<br><span>Events</span></div>
+          <div class="card">0<br><span>Sports</span></div>
+          <div class="card">0<br><span>General</span></div>
+        </div>
+      </section>
+
+      <section class="notices">
+        <h3>All Notices</h3>
+        <div class="notice-card">
+          <i class="fas fa-file-alt fa-2x"></i>
+          <p>No Notices Found</p>
+          <small>No active notices available at the moment.</small>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="new_students_dashboard1.js"></script>
+</body>
+</html>

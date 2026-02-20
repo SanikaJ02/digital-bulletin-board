@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Notice</title>
+  <link rel="stylesheet" href="post-notice.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Back to Dashboard -->
+    <div class="back-link">
+      <a href="admin-dashboard.html">⬅ Back to Dashboard</a>
+    </div>
+
+    <!-- Header -->
+    <h2>📌 Create New Notice</h2>
+    <p class="subtitle">Fill out the form below to post a new notice to the bulletin board</p>
+
+    <!-- Form -->
+    <form>
+      <div class="form-group">
+        <label for="title">📝 Notice Title *</label>
+        <input type="text" id="title" placeholder="Enter a clear and descriptive title">
+      </div>
+
+      <div class="form-flex">
+        <div class="form-group half">
+          <label for="category">📂 Category *</label>
+          <select id="category">
+            <option value="">Select category</option>
+            <option>Exam</option>
+            <option>Event</option>
+            <option>General</option>
+            <option>Urgent</option>
+          </select>
+        </div>
+
+        <div class="form-group half">
+          <label for="expiry">📅 Expiry Date *</label>
+          <input type="date" id="expiry">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">🖊 Description *</label>
+        <textarea id="description" maxlength="500" placeholder="Provide details of the notice..."></textarea>
+        <small class="char-count">0/500 characters</small>
+      </div>
+
+      <!-- Attachment -->
+      <div class="form-group">
+        <label>📎 Attachment (Optional)</label>
+        <div class="file-upload">
+          <input type="file" id="file" hidden>
+          <label for="file" class="upload-label">
+            <div class="upload-icon">⬆</div>
+            <p>Click to browse or drag & drop your file here</p>
+            <p class="file-info">Supports PDF, DOC, DOCX files up to 10MB</p>
+          </label>
+          <div class="choose-btn">
+            <label for="file" class="btn-choose">Choose File</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Only Post Notice Button -->
+      <div class="buttons">
+        <button type="submit" class="btn btn-publish">📤 Post Notice</button>
+      </div>
+    </form>
+  </div>
+
+
+
+
+
+  <script>
+    // Character count for textarea
+    const textarea = document.getElementById("desc");
+    const count = document.getElementById("count");
+    textarea.addEventListener("input", () => {
+      count.textContent = textarea.value.length;
+    });
+  </script>
+</body>
+</html>

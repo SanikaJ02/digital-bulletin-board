@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <style>
+    /* ---------- Base Styles ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      display: flex;
+      background: #f6f8fb;
+      color: #333;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      height: 100vh;
+      border-right: 1px solid #eee;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar.hide {
+      transform: translateX(-100%);
+    }
+    .logo {
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .nav, .categories {
+      margin: 1.5rem 0;
+    }
+    .nav a, .categories a {
+      display: block;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      color: #333;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav a:hover, .categories a:hover {
+      background: #4f46e5;
+      color: #fff;
+    }
+    .categories h4 {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    /* ---------- Main Content ---------- */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 1rem 2rem;
+      transition: margin-left 0.3s ease;
+    }
+    .main.full {
+      margin-left: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search input {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      outline: none;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logout {
+      background: #ef4444;
+      border: none;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout:hover {
+      background: #dc2626;
+    }
+
+    /* ---------- Greeting ---------- */
+    .greeting {
+      margin: 1.5rem 0;
+      padding: 1.5rem;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(90deg, #4f46e5, #3b82f6);
+    }
+    .greeting h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- Cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.2rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* ---------- Notices ---------- */
+    .notices {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      height: 250px; 
+    }
+    .notices img {
+      width: 50px;
+      margin-bottom: 1rem;
+    }
+    .notices h4 {
+      font-size: 1rem;
+      color: #444;
+    }
+    .notices p {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* ---------- Toggle Button ---------- */
+    .toggle-btn {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      .toggle-btn {
+        display: block;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .main {
+        margin-left: 0;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo">Student Dashboard</div>
+    <div class="nav">
+      <a href="#">👤 Profile</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🔔 Notifications</a>
+    </div>
+    <div class="categories">
+      <h4>Categories</h4>
+      <a href="#">📂 All Categories</a>
+      <a href="#">📘 Academic</a>
+      <a href="#">🎉 Events</a>
+      <a href="#">🏀 Sports</a>
+      <a href="#">📌 General</a>
+    </div>
+  </div>
+
+  <!-- Toggle Button -->
+  <button class="toggle-btn" id="toggleBtn">☰</button>
+
+  <!-- Main Content -->
+  <div class="main" id="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="search">
+        <input type="text" placeholder="Search notices..."/>
+      </div>
+      <div class="profile">
+        <span>John Smith</span>
+        <button class="logout">Logout</button>
+      </div>
+    </div>
+
+    <!-- Greeting -->
+    <div class="greeting">
+      <h2>Good Afternoon, John! 👋</h2>
+      <p>Sunday, September 28, 2025</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card"><h3>0</h3><p>Academic</p></div>
+      <div class="card"><h3>0</h3><p>Events</p></div>
+      <div class="card"><h3>0</h3><p>Sports</p></div>
+      <div class="card"><h3>0</h3><p>General</p></div>
+      <div class="card"><h3>0</h3><p>Active Notices</p></div>
+    </div>
+
+    <!-- Notices -->
+    <div class="notices">
+      <img src="https://img.icons8.com/ios-filled/50/000000/document.png" alt="no notices"/>
+      <h4>No Notices Found</h4>
+      <p>No active notices available at the moment.</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("main");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("hide");
+      main.classList.toggle("full");
+    });
+  </script>
+</body>
+</html>
